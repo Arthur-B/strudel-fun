@@ -1,0 +1,191 @@
+// Tempo
+setcpm(77/4)
+
+// Chords
+let chords_intro = "<G Am C D7 G Am Cm G>"
+let scales_intro = "<G:major A:minor C:major D:major G:major A:minor C:minor G:major>"
+
+let chords_chorus = `<
+G B7 Em7 Cm 
+[G Em] Am D7 D7
+G B7 Em7 Cm 
+G [Am D7] G G
+>`
+
+let scales_chorus = `<
+G:major B:major E:minor C:minor 
+[G:major E:minor] A:minor D:major D:major
+G:major B:major E:minor C:minor 
+G:major [A:minor D:major] G:major G:major
+>`
+// let chords_chorus = "<>"
+// let scales_chorus = ""
+
+// =========================================
+// Instrument tracks
+// =========================================
+
+// -----------------------------------------
+// Guitar (lead)
+
+let guitar_lead_intro = 
+  cat(
+    note("a4@4 g4@2 d4 b3@3 g3 b3 c4 d4 b3"), // Ok if all sum to 16
+    note("f#4 e4@15"),
+    note("~@2 a4@2 g4@2 f#4 e4@5 g4@2 a4@2"),
+    note("f#4@2 g4@1 a4@13"),
+    note("a4@4 g4@2 d4 b3@5 b3 c4 d4 b3"),
+    note("f#4 e4@15"),
+    note("a4@2 g4@2 eb4@2 d4 c4@5 f#4@4"),
+    note("g4"),
+  ).sound("gm_electric_guitar_jazz ")
+
+
+// -----------------------------------------
+// Keyboard (counterpoint)
+
+let piano_counterpoint_intro =
+  cat(
+    note("~"),
+    note("~@4 e4 g4 b4 d5@2 e5@2 d5 b5 e5 d5 c5"),
+    note("c5"),
+    note("f#4 f#4 g4 a4@2 c5@2 d5 e5 d5 c5 d5@2 e5 g5@2"),
+    note("g5"),
+    note("~@4 e4 g4 b4 d5@2 e5@2 d5 b5 e5 d5 c5"),
+    note("c5"),
+    note("~@8 e4 c4 g3 b3@2 c4 d4@2"),
+  ).sound("gm_rock_organ")
+
+
+// Write bottom line + transpose +2? (3rd)
+let guitar_counterpoint_chorus = 
+  cat(
+    note("~ ~ [~ ~ g5 a5] [g5@0.25 d5@0.5 b4@0.25]"),
+    note("b4@2 [~@0.5 f#4@0.25 f4@0.25] [f#4@0.25 a4@0.75]"),
+    note("g4 ~@3"),
+    note("g3@0.75 a3@0.75 c4@0.75 d4@0.75 [e4 f#4]"),
+    note("g4@2 [~ ~ g4 a4] [g4@0.25 e4@0.5 e4@0.25]"),
+    note("e4@2 [f#4 f#4 e4 e4] [d4@0.25 d4@0.5 ~@0.25]"),
+    note("[b3 c4 d4 c4] [c4 d4] [~ f#4 e4 d4] [e4 d4 c4 b4]"),
+    note("[a3 b3 c4 d4] [d4 e4 f#4@0.5] f#4@2"),
+  ).sound("gm_electric_guitar_jazz")
+
+// High line
+let guitar_counterpoint_chorus_bis = 
+  cat(
+    note("~@10 b5 c6 b5 g5@2 eb4"),
+    note("eb4@8 ~@2 b4 bb4 b4 eb4@3"),
+    note("e5 ~@3"),
+    note("c4@0.75 d4@0.75 eb4@0.75 f4@0.75 [g4 a4]"),
+    note("b4@8 ~@2 b4 c5 b4 g4@2 a4"),
+    note("a4@2 [a4 a4 g4 g4] [f#4@0.25 f#4@0.5 ~@0.25]"),
+    note("[d4 e4 f#4 e4] [a4 g4] [~ a4 g4 f#4] [g4 f#4 e4 d4]"),
+    note("[c4 d4 e4 f#4] [f#4 g4 a4@0.5] a4@2"),
+  ).sound("gm_electric_guitar_jazz")
+
+// -----------------------------------------
+// Keyboard (chords)
+
+let piano_chord_intro = 
+  chord(chords_intro)
+  .voicing()
+  .sound("piano")
+
+let piano_chord_chorus =  
+  chord(chords_chorus)
+  .voicing()
+  .sound("piano")
+
+// -----------------------------------------
+// Bass
+
+let bass_intro =
+  note("0 [~ [~ 0]] [0 5] [[~ 0] 0]")
+  .scale(scales_intro)
+  .scaleTranspose("-12")
+  .sound("gm_acoustic_bass")
+
+let bass_chorus_main =
+  arrange(
+    [3, "0 ~@0.5 0@0.25 0@2.25"],
+    [1, "5@0.75 6@0.75 7@0.75 8@0.75 [8.5 10]"],
+    [4, "0 ~@0.5 0@0.25 0@2.25"]
+  )
+  .note()
+  .scale(scales_chorus)
+  .scaleTranspose("-12")
+  .sound("gm_acoustic_bass")
+// let bass_chorus_break = 
+//   note("g2@0.75 a2@0.75 c3@0.75 d3@0.75 [e3 f#3]")
+//   .sound("gm_acoustic_bass")
+
+// let bass_chorus =
+//   arrange(
+//     [3, bass_chorus_main],
+//     [1, bass_chorus_break],
+//     [4, bass_chorus_main],
+//   )
+  
+// -----------------------------------------
+// Drums
+
+let drum_main =
+  sound(`
+  hh*16,
+  [bd sd] * 2
+  `)
+  
+let drum_fill = 
+  sound(`[bd rim] * 2`)
+
+let drum_fill_chorus = 
+  sound(`
+  rim@0.75 rim@0.75 rim@0.75 rim@0.75 [rim rim]
+  `)
+
+let drum_intro = arrange(
+  [3, drum_main],
+  [1, drum_fill],
+)
+
+let drum_chorus = arrange(
+  [3, drum_main],
+  [1, drum_fill_chorus],
+  [3, drum_main],
+  [1, drum_fill]
+)
+
+// =========================================
+// Overall structure
+// =========================================
+
+let intro = stack(
+  guitar_lead_intro,
+  piano_counterpoint_intro,
+  bass_intro,
+  piano_chord_intro,
+  drum_intro,
+)
+
+let song_chorus = stack(
+  piano_chord_chorus,
+  guitar_counterpoint_chorus,
+  guitar_counterpoint_chorus_bis,
+  bass_chorus_main,
+  drum_chorus,
+)
+
+// =========================================
+// Playing sequence
+// =========================================
+
+// intro
+song_chorus
+// seq(intro)
+// seq(song_chorus)
+
+
+
+
+  
+
