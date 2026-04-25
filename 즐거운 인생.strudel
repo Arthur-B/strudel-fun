@@ -1,0 +1,231 @@
+
+/* 
+Intro: 
+4 bars of drum intro then pickup on sheet music
+
+*/
+
+// =========================================
+// Basic setup
+// =========================================
+
+
+
+// Tempo
+setcpm(112/4)
+
+// Chords
+let chords_intro = `<
+[F#m B7] [E C#m7] [F#m B7] [E C#m7]
+>`
+
+// pickup bar + Chorus
+let chords_chorus = `<
+[E C#m7]
+[Am7 D7] G [G7 C] [F#m7 B7]
+[E7 A7] D7 [G#m7 C#m7] [A B7]
+>`
+
+let scales_intro = `<
+[F#:minor B:major] [E:major C#:minor] [F#:minor B:major] [E:major C#:minor]
+>`
+
+let scales_chorus = `<
+[E:major C#:minor]
+[A:minor D:major] G:major [G:major C:major] [F#:minor B:major]
+[E:major A:major] D:major [G#:minor C#:minor] [A:major B:major]
+>` 
+
+// =========================================
+// Instrument tracks
+// =========================================
+
+// -----------------------------------------
+// Vocal for reference
+
+let vocal = 
+  cat(
+    note("~ ~ ~ [e6 f#6]"), // Pickup measure
+    note("g6@2.5 f#6 e6@0.5"),
+    note("e6@0.5 d6@2.5 [d6 e6]"),
+    note("f6@2.5 e6@0.5 [d6 [c6 b5]]"),
+    note("b5@3 [b5 c#6]"),
+    note("d6@2.5 c#6@0.5 [b5 [a5 c#6]]"),
+    note("c#6@2 ~ [c#6 c#6]"),
+    note("b5 b5 c#6 c#6"),
+    note("e6 e6@0.75 f#6@1.25 ~"),
+  ).sound("gm_choir_aahs")
+
+// -----------------------------------------
+// Random temporary piano for mark
+
+let piano_chord = 
+  chord(chords_intro)
+  .voicing()
+  .sound("piano")
+
+let piano_chord_chorus =
+  chord(chords_chorus)
+  .voicing()
+  .sound("gm_epiano2")
+
+
+
+// -----------------------------------------
+// Brass
+
+let brass_intro =
+  note(`<
+  ~ ~ ~
+  [~@2 [~@2 g#5 g#5] [g#5 e5@2 c#5]]
+  >`).sound("gm_blown_bottle")
+  
+
+let brass = 
+  cat(
+    note("c#5@3 [~ d#5 ~ d#5]"),
+    note("e5 ~ [~@2 g#5 g#5] [g#5 e5@2 c5]"),
+    note("c#5 ~@2 [~ d#5 ~ d#5]"),
+    note(`<
+    [[f#5@3 g#5] [~ f#5 e5 f#5] [~@2 f#5 f#5] [f#5 e5@2 c#5]]
+    [[e5@3  e5] [~ e5] e5 ~]
+    >`),
+  ).sound("gm_blown_bottle")
+
+let brass_verse =
+  cat(
+    note("~"),
+    note("~ e6@0.75 e6@0.25 e6 ~"),
+    note("f#6 ~"),
+    note("[e6 e6] [e6 e6] ~@2"),
+  ).sound("gm_blown_bottle")
+
+let brass_chorus =
+  cat(
+    note("[e6 e6] [e6 e6] ~@2"), // Pickup measure
+    note("~"),
+    note("~ [g#5 b5 g#5 b5] ~@0.5 d#6@1.5"), 
+    note("~"),
+    note("~ [g#5 b5 g#5 b5] ~@0.5 d#6@1.5"),
+    note("~ [~ a6] ~ ~"),
+    note("~ c#6"),
+    note("b5 b5 c#6 c#6"),
+    note("e6 e6@0.75 f#6@1.25 ~"),
+  ).sound("gm_blown_bottle")
+
+
+// -----------------------------------------
+// Kalimba (what is the name of that thing?)
+
+let kalimba = 
+  cat(
+    note("[~ f#4] a4@0.25 f#4@0.5 b4@1.25 ~"),
+    note("[~ e4] g#4@0.25 e4@0.5 b4@1.25 ~"),
+    note("[~ f#4] a4@0.25 f#4@0.5 b4@1.25 ~"),
+    note("[~ e4] g#4@0.25 e4@0.5 b4@1.25 ~"),
+  ).sound("gm_kalimba")
+
+
+// -----------------------------------------
+// Bass
+
+let bass =
+  note("0 5 0 5")
+  .scale(scales_intro)
+  .scaleTranspose("-12")
+  .sound("gm_acoustic_bass")
+
+let bass_chorus =
+  note("0 5 0 5")
+  .scale(scales_chorus)
+  .scaleTranspose("-12")
+  .sound("gm_acoustic_bass")
+
+// -----------------------------------------
+// Drums
+
+let cowbell = 
+  note("[0@2 12 12] [12 12 ~ 0] [0 0 ~ 12] [12 ~ 0@2]")
+  .scale("E:major")
+  .transpose(-12)
+  .sound("cowbell")
+  .postgain(12)
+
+let drum_main =
+  sound(`
+  [rd@2 rd rd] * 4,
+  [bd@2 hh bd] * 4
+  `)
+
+let drum_fill = 
+  sound(`[bd rim] * 2`)
+
+let drum_intro = arrange(
+  [3, drum_main],
+  [1, drum_fill],
+)
+
+let drum = arrange(
+  [3, drum_main],
+  [1, drum_fill],
+)
+
+
+// =========================================
+// Structure and output
+// =========================================
+
+// -----------------------------------------
+// Structure
+
+let drum_solo_intro = stack(
+  cowbell,
+  brass_intro,  // Last pick-up measure
+  drum_intro,
+)
+
+let intro = stack(
+  cowbell,
+  piano_chord,
+  kalimba,
+  brass,
+  bass, 
+  drum,
+)
+
+let end_verse = stack(
+  cowbell,
+  piano_chord,
+  brass_verse,
+  bass, 
+  drum,
+)
+
+let part_chorus = stack(
+  vocal,
+  cowbell,
+  piano_chord_chorus,
+  brass_chorus,
+  bass_chorus,
+  drum_main,
+)
+
+// -----------------------------------------
+// Playing sequence
+
+// arrange(
+// //   [4, drum_solo_intro],
+// //   [8, intro],
+// //   [2, drum_solo_intro], // Break 
+//   [3, end_verse],
+//   [9, part_chorus],
+//   [8, intro],
+// )
+
+brass_verse
+// brass_chorus
+// part_chorus
+// end_verse
+
+// cowbell
+// cat(intro, intro.slow(3))

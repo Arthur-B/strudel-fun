@@ -6,11 +6,36 @@ Initial idea is to reproduce short song snippets to make Youtube reels.
 ## Song list
 
 * 이은하 - 미소를 띄우며 나를 보 낸 그 모습처럼
+    * Target: Intro (live coding) + Chorus
     * BPM: 77
     * [Song](https://youtu.be/VSQpAogu5Os?si=dKznUEXeuOOLdsNj)
     * [Chords](https://youtu.be/VSQpAogu5Os?si=dKznUEXeuOOLdsNj)
     * [Piano and counterpoint](https://youtu.be/VSQpAogu5Os?si=dKznUEXeuOOLdsNj)
 * 이광조 - 즐거운 인생
+    * Target: Intro (live coding)  + chorus (@0:58 to 1:15)
+    * BPM: 112
+    * [Song](https://youtu.be/A-4dJU06sqY?si=M6IbQPiB_JfSuCqI)
+    * [Intro](https://blog.naver.com/kylee8833/222012379630)
+    * [AGOGO rythm](https://www.youtube.com/shorts/ObDKFwVRzI4)
+    * [Samba ride](https://www.youtube.com/shorts/6cIW_U2xfIk)
+* 김현철 - 동네
+    * BPM: 95
+    * [Song](https://www.youtube.com/watch?v=5v503KKBOTk)
+    * [Guitar intro](https://www.youtube.com/watch?v=8wpCtW6GsPs)
+
+## Ressources
+
+### Tools
+
+* [Strudel REPL](https://strudel.cc/)
+
+### Keywords
+
+* Sheet music: 악보
+* Chords: 화음
+* Bass: 베이스 기타
+* Cover: 커버
+* Synth
 
 ## Context
 
