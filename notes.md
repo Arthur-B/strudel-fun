@@ -22,6 +22,7 @@ Initial idea is to reproduce short song snippets to make Youtube reels.
     * BPM: 95
     * [Song](https://www.youtube.com/watch?v=5v503KKBOTk)
     * [Guitar intro](https://www.youtube.com/watch?v=8wpCtW6GsPs)
+    * [Bass](https://www.youtube.com/watch?v=I7KvrogBZtM)
 
 ## Ressources
 

@@ -1,0 +1,68 @@
+/* 
+Intro: 
+4 bars of drum intro then pickup on sheet music
+*/
+
+// =========================================
+// Basic setup
+// =========================================
+
+// Tempo
+setcpm(95/4)
+
+// Chords
+let chords_intro = `<
+F Bb F Bb 
+F Bb F Bb
+>`
+
+// =========================================
+// Instrument tracks
+// =========================================
+
+let guitar = 
+  cat(
+    note("f5@0.25 f5@0.25 f5@0.25 g5@0.5 a5@0.5 f5@2.25"),
+    note("f5@0.25 f5@0.25 f5@0.25 g5@0.5 a5@0.5 f5@0.25 [f5 d6@2 g5] a5"),
+  ).sound("gm_electric_guitar_clean")
+
+let piano_arpeggios =
+  note("[c5 f5 g5 f5 g5 a5 c5 f5] * 2")
+  .sound("gm_blown_bottle")
+
+let bass =
+  note("[f2@3 a2] [~ c3] [~ f3] c3")
+  .sound("gm_electric_bass_finger")
+  
+
+let drum_main =
+  sound(`
+  hh * 8,
+  bd [~ bd] bd ~
+  `)
+
+let cowbell = 
+  note("[0] * 4")
+  .scale("F:major")
+  .transpose(-12)
+  .sound("cowbell")
+  .postgain(12)
+
+
+// =========================================
+// Structure and outputs
+// =========================================
+
+let intro = stack(
+  piano_arpeggios,
+  guitar,
+  bass,
+  cowbell,
+  drum_main,
+)
+
+intro
+// bass
+// guitar
+// piano_arpeggios
+
